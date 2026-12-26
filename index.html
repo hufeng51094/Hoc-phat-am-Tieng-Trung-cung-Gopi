@@ -32,6 +32,37 @@
       margin-bottom: 18px;
     }
 
+    .corner-sticker {
+      position: fixed;
+      top: 18px;
+      z-index: 20;
+      width: 150px;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 8px rgba(214, 51, 132, 0.18));
+      transform-origin: 50% 100%;
+    }
+
+    .loci-sticker {
+      left: 18px;
+      animation: loci-wiggle 1.8s ease-in-out infinite;
+    }
+
+    .gopi-sticker {
+      right: 18px;
+      animation: gopi-wiggle 1.8s ease-in-out infinite reverse;
+    }
+
+    @keyframes loci-wiggle {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-5px); }
+    }
+
+    @keyframes gopi-wiggle {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-5px); }
+    }
+
     .search-box {
       width: 70%;
       max-width: 900px;
@@ -229,10 +260,19 @@
     @media (max-width: 900px) {
       .search-box { width: 90%; }
       .phonetic-grid { grid-template-columns: 1fr; }
+      .corner-sticker {
+        position: absolute;
+        width: 78px;
+        top: 8px;
+      }
+      .loci-sticker { left: 4px; }
+      .gopi-sticker { right: 4px; }
     }
   </style>
 </head>
 <body>
+  <img class="corner-sticker loci-sticker" src="assets/loci-sticker.png" alt="Sticker Loci">
+  <img class="corner-sticker gopi-sticker" src="assets/gopi-sticker.png" alt="Sticker Gopi">
   <h2>🐷💖LUYỆN PHÁT ÂM TIẾNG TRUNG CÙNG GOPI🐱💖</h2>
 
   <div class="search-box">
