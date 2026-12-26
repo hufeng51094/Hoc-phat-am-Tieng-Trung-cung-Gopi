@@ -71,6 +71,37 @@
 
     button:hover { background: var(--primary-dark); }
 
+    .speech-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .speech-controls-label {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .speed-button {
+      margin-top: 0;
+      background: #edf2ff;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .speed-button:hover {
+      background: var(--primary-soft);
+    }
+
+    .speed-button.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
     #result {
       margin-top: 12px;
       font-size: 18px;
@@ -206,6 +237,11 @@
   <div class="search-box">
     <textarea id="textInput" rows="3" placeholder="请输入中文词或句子..."></textarea>
     <button onclick="processInput()">发音 + 翻译</button>
+    <div class="speech-controls" role="group" aria-label="Tốc độ nói">
+      <span class="speech-controls-label">Tốc độ nói:</span>
+      <button id="normalSpeed" class="speed-button active" type="button" onclick="setSpeechRate(1, this)" aria-pressed="true">Bình thường (x1)</button>
+      <button id="slowSpeed" class="speed-button" type="button" onclick="setSpeechRate(0.75, this)" aria-pressed="false">Chậm (x0.75)</button>
+    </div>
 
     <div class="ime-note" role="note">
       <span class="ime-note-icon">📝</span>
@@ -273,6 +309,18 @@
 
   <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
   <script>
+    let speechRate = 1;
+
+    function setSpeechRate(rate, button) {
+      speechRate = rate;
+
+      document.querySelectorAll('.speed-button').forEach((speedButton) => {
+        const isActive = speedButton === button;
+        speedButton.classList.toggle('active', isActive);
+        speedButton.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
     async function processInput() {
       const text = document.getElementById('textInput').value.trim();
       if (!text) return;
@@ -280,6 +328,7 @@
       if ('speechSynthesis' in window) {
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'zh-CN';
+        utterance.rate = speechRate;
         window.speechSynthesis.speak(utterance);
       }
 
@@ -323,6 +372,7 @@
 
       const utterance = new SpeechSynthesisUtterance(String(word));
       utterance.lang = 'zh-CN';
+      utterance.rate = speechRate;
       window.speechSynthesis.speak(utterance);
     }
   </script>
